@@ -1,0 +1,172 @@
+/* ============ Reset & Variabel ============ */
+*, *::before, *::after { box-sizing: border-box; }
+:root{
+  --bg: #0f172a;           /* background gelap */
+  --bg-elev: #111827;      /* panel */
+  --text: #e5e7eb;         /* teks */
+  --muted: #94a3b8;        /* teks redup */
+  --brand: #0ea5e9;        /* biru */
+  --accent:#a78bfa;        /* ungu */
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(2,6,23,.35);
+}
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  line-height:1.6;
+  color:var(--text);
+
+  /* TUGAS: background gradien halaman */
+  background:
+    radial-gradient(1000px 500px at 80% -10%, rgba(167,139,250,.18), transparent 60%),
+    radial-gradient(800px 400px at -10% 20%, rgba(14,165,233,.18), transparent 50%),
+    linear-gradient(180deg, #0b1220, #0a0f1a);
+}
+
+/* ============ Layout umum ============ */
+.wrap{ max-width: 1100px; margin: 0 auto; padding: 20px; }
+.section{ padding-block: 36px; }
+
+.site-header{
+  position: sticky; top:0; z-index:50;
+  backdrop-filter: saturate(140%) blur(10px);
+  background: color-mix(in hsl, var(--bg-elev) 70%, transparent);
+  border-bottom: 1px solid rgba(148,163,184,.2);
+}
+.judul{
+  text-align:center;                  /* TUGAS: judul rata tengah */
+  color:var(--brand);                 /* PERBAIKAN: Menggunakan variabel warna brand agar kontras */
+  font-family: Verdana, Geneva, sans-serif; /* TUGAS: font Verdana */
+  margin: 10px 0 6px;
+}
+.nav{
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding-bottom:10px;
+}
+.nav a{
+  text-decoration:none; padding:8px 12px; border-radius:999px;
+  color:var(--text); border:1px solid transparent;
+}
+.nav a:link{ color:#c7d2fe; }
+.nav a:visited{ color:#a5b4fc; }
+.nav a:hover{ background:rgba(14,165,233,.15); border-color:rgba(14,165,233,.35); }
+.nav a:active{ background:rgba(167,139,250,.25); }
+
+/* ============ Hero ============ */
+.hero{
+ 
+  background-image: linear-gradient(rgba(0,0,0, .6), rgba(0,0,0, .6)), url("https://picsum.photos/seed/hero-banner/1600/800.webp");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+.hero-inner{
+  display:grid; gap:24px; grid-template-columns: 2fr 1fr;
+  padding-block: clamp(28px, 6vw, 64px);
+}
+.hero-text .btn{
+  display:inline-block; margin-top:10px;
+  background:linear-gradient(90deg, var(--brand), var(--accent));
+  color:white; padding:10px 14px; border-radius:10px; text-decoration:none;
+  border:1px solid rgba(255,255,255,.15); box-shadow: var(--shadow);
+}
+.hint{ color: var(--muted); font-size:.95em; }
+
+/* ============ Box Model (tugas kotak 300x150, border 3px merah) ============ */
+.kotak-demo{
+  width:300px; height:150px;          /* ukuran TUGAS */
+  background:#d1fae5;                 /* hijau muda */
+  color:#065f46; display:grid; place-items:center;
+  border:3px solid red;               /* border 3px merah */
+  padding:10px; margin:10px auto; border-radius:12px;
+}
+
+/* ============ Kartu & media ============ */
+.card{
+  background: var(--bg-elev);
+  border:1px solid rgba(148,163,184,.25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:18px; margin-bottom:18px;
+}
+.media img{ width:100%; height:auto; display:block; border-radius:12px; }
+.demo-box{
+  background: #0b1220;
+  border:1px solid rgba(148,163,184,.25);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-top: 12px;
+}
+.two-col{ display:grid; gap:16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px){ .two-col{ grid-template-columns:1fr; } }
+
+/* ============ Demo ID & Class ============ */
+.highlight{ font-weight:bold; color:#16a34a; }
+#utama{ background: #fef3c7; color:#78350f; padding:8px 10px; border-radius:8px; margin-top:8px; }
+
+/* ============ Background & Teks ============ */
+.bg-demo{
+  background: linear-gradient(120deg, rgba(14,165,233,.25), rgba(167,139,250,.25));
+  padding:10px; border-radius:10px;
+  color: #0ea5e9; font-size: 18px; font-family: Arial, sans-serif;
+}
+
+/* ============ Flexbox (2 kolom tugas) ============ */
+.flex-2{ display:flex; gap:12px; }
+.flex-2 .box{
+  flex:1; background: #0b1220; border:1px solid rgba(148,163,184,.25);
+  padding:20px; border-radius:12px; text-align:center;
+}
+
+/* ============ Grid Kartu ============ */
+.grid{
+  display:grid; gap:12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.tile{
+  margin:0; background:#0b1220; border-radius:12px; overflow:hidden;
+  border:1px solid rgba(148,163,184,.25);
+}
+.tile img{ width:100%; display:block; }
+.tile figcaption{ padding:10px; color:var(--muted); }
+
+/* ============ Tabel Biodata ============ */
+.biodata{ width:100%; border-collapse: collapse; }
+.biodata thead th{
+  position: sticky;
+  /* PERBAIKAN: Sesuaikan 'top' agar tidak tertutup header utama. 75px adalah perkiraan tinggi header. */
+  top: 75px;
+  z-index:1; background:#0b1220;
+}
+.biodata th, .biodata td{
+  border:1px solid rgba(148,163,184,.35);
+  padding:10px; text-align:left;
+}
+.biodata tbody tr:nth-child(odd){ background:#0b1320; }
+
+/* ============ Formulir ============ */
+.form{
+  display:grid; gap:12px;
+}
+.form label{
+  color: var(--muted);
+  font-size: .9em;
+}
+.form input[type="text"],
+.form input[type="password"],
+.form textarea{
+  width:100%; padding:10px 12px; border-radius:10px;
+  border:1px solid rgba(148,163,184,.35); background:#0b1220; color:var(--text);
+}
+.form fieldset{
+  border:1px dashed rgba(148,163,184,.35); border-radius:10px; padding:10px 12px;
+}
+.form .btn{
+  width:fit-content;
+}
+
+/* ============ Footer ============ */
+.site-footer{
+  border-top:1px solid rgba(148,163,184,.2);
+  padding:24px 0; color: var(--muted); text-align:center;
+}

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo Materi HTML & CSS — Zaki</title>
+
+  <!-- SEO dasar -->
+  <meta name="description" content="Implementasi materi HTML & CSS: struktur HTML5, teks, link, gambar, list, tabel, form, multimedia, flexbox, grid, dan box model." />
+  <meta name="keywords" content="HTML, CSS, Flexbox, Grid, Tabel, Form, Multimedia, Box Model" />
+
+  <!-- CSS eksternal (disarankan) -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- header/nav (semantic HTML5) -->
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="judul">Belajar HTML & CSS</h1>
+      <nav class="nav">
+        <a href="#html">HTML</a>
+        <a href="#css">CSS</a>
+        <a href="#layout">Layout</a>
+        <a href="#tabel">Tabel</a>
+        <a href="#form">Form</a>
+        <a href="#media">Media</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero dengan background-image dari internet -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p>
+          Ini contoh penerapan struktur <strong>HTML5</strong>, pemformatan
+          <em>teks</em>, <u>tautan</u>, gambar dari internet, list, tabel,
+          form, dan multimedia—lengkap dengan <b>CSS</b> untuk tampilan modern.
+        </p>
+        <p class="hint">
+          Coba arahkan kursor ke tautan menu, perhatikan efek <code>:hover</code> & <code>:active</code>.
+        </p>
+        <a class="btn" href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener">Baca MDN Web Docs</a>
+      </div>
+
+      <!-- Contoh box model + ukuran spesifik (tugas: 300x150, border 3px merah) -->
+      <aside aria-label="Kotak demontrasi box model">
+        <div class="kotak-demo">
+          Kotak 300×150
+        </div>
+        <small class="hint">Contoh box model: width/height, padding, border, margin.</small>
+      </aside>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- Bagian HTML (heading, paragraf, link, gambar, list) -->
+    <section id="html" class="section">
+      <h2>Pengenalan HTML</h2>
+
+      <article class="card">
+        <h3>Apa itu HTML?</h3>
+        <p><strong>HTML (HyperText Markup Language)</strong> adalah bahasa markup standar yang digunakan untuk membuat dan menyusun halaman web beserta kontennya.</p>
+        <p>
+          Ini bukanlah bahasa pemrograman, melainkan bahasa markup yang mendefinisikan struktur konten Anda menggunakan elemen yang terdiri dari <strong>tag</strong> dan <strong>atribut</strong>.
+        </p>
+        <ul>
+          <li><strong>Tag Pembuka (Opening Tag):</strong> Membuka sebuah elemen, contoh: <code>&lt;p&gt;</code>.</li>
+          <li><strong>Konten (Content):</strong> Isi dari elemen, bisa berupa teks atau elemen lain.</li>
+          <li><strong>Tag Penutup (Closing Tag):</strong> Menutup sebuah elemen, contoh: <code>&lt;/p&gt;</code>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Struktur Dasar HTML5</h3>
+        <p>Setiap file HTML harus memiliki struktur dasar ini untuk dianggap valid.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+   &lt;meta charset="UTF-8"&gt;
+   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+   &lt;title&gt;Judul Halaman&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+   &lt;h1&gt;Halo Dunia&lt;/h1&gt;
+   &lt;p&gt;Ini adalah halaman HTML pertama saya.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h4>Penjelasan:</h4>
+        <ul>
+          <li><code>&lt;!DOCTYPE html&gt;</code>: Deklarasi yang mendefinisikan bahwa dokumen ini adalah HTML5.</li>
+          <li><code>&lt;html lang="id"&gt;</code>: Elemen root (utama) yang membungkus semua konten halaman. Atribut `lang` membantu mesin pencari dan pembaca layar.</li>
+          <li><code>&lt;head&gt;</code>: Berisi "metadata" atau informasi tentang halaman yang tidak ditampilkan langsung, seperti judul, link ke CSS, dan set karakter.</li>
+          <li><code>&lt;body&gt;</code>: Berisi semua konten yang akan ditampilkan di browser, seperti teks, gambar, video, dan link.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Elemen Teks</h3>
+        <p>Ini adalah elemen-elemen yang paling sering digunakan untuk menampilkan teks.</p>
+        <ul>
+          <li>Heading: <code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code> (semakin besar angka, semakin kecil ukurannya)</li>
+          <li>Paragraf: <code>&lt;p&gt;</code></li>
+          <li>Pemformatan teks:
+            <ul>
+              <li><code>&lt;strong&gt;</code> atau <code>&lt;b&gt;</code> untuk teks <strong>tebal</strong>.</li>
+              <li><code>&lt;em&gt;</code> atau <code>&lt;i&gt;</code> untuk teks <em>miring</em>.</li>
+              <li><code>&lt;u&gt;</code> untuk teks <u>garis bawah</u>.</li>
+              <li><code>&lt;br&gt;</code> untuk pindah baris tanpa membuat paragraf baru.</li>
+            </ul>
+          </li>
+        </ul>
+        <h4>Contoh Kode:</h4>
+        <pre><code>&lt;h1&gt;Judul Utama&lt;/h1&gt;
+&lt;p&gt;Ini adalah &lt;b&gt;paragraf pertama&lt;/b&gt; dengan teks &lt;i&gt;miring&lt;/i&gt;.&lt;/p&gt;</code></pre>
+        <h4>Demo Langsung:</h4>
+        <div class="demo-box">
+          <h1>Judul Utama</h1>
+          <p>Ini adalah <b>paragraf pertama</b> dengan teks <i>miring</i>.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Link & Gambar</h3>
+        <h4>Link (Hyperlink)</h4>
+        <p>Digunakan untuk menautkan satu halaman ke halaman lain. Atribut <code>target="_blank"</code> akan membuka link di tab baru.</p>
+        <pre><code>&lt;a href="https://www.google.com" target="_blank"&gt;Kunjungi Google&lt;/a&gt;</code></pre>
+        <h4>Gambar</h4>
+        <p>Menampilkan gambar. Atribut <code>alt</code> sangat penting untuk aksesibilitas, karena akan dibacakan oleh pembaca layar jika gambar gagal dimuat.</p>
+        <pre><code>&lt;img src="gambar.jpg" alt="Deskripsi gambar" width="300"&gt;</code></pre>
+        <h4>Demo Langsung:</h4>
+        <div class="demo-box">
+          <p><a href="https://www.google.com" target="_blank" rel="noopener">Ini adalah contoh link ke Google.</a></p>
+          <figure class="media">
+            <img src="https://picsum.photos/seed/html-image/800/500.webp" alt="Ilustrasi gambar acak dari internet (Picsum)" />
+            <figcaption>Ini adalah contoh gambar dari internet.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>List (Daftar)</h3>
+        <h4>Unordered List (Daftar Tak Berurutan)</h4>
+        <p>Menggunakan bullet point, cocok untuk daftar item yang urutannya tidak penting.</p>
+        <pre><code>&lt;ul&gt;
+ &lt;li&gt;Kopi&lt;/li&gt;
+ &lt;li&gt;Teh&lt;/li&gt;
+ &lt;li&gt;Susu&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+        <h4>Ordered List (Daftar Berurutan)</h4>
+        <p>Menggunakan penomoran, cocok untuk langkah-langkah atau peringkat.</p>
+        <pre><code>&lt;ol&gt;
+ &lt;li&gt;Langkah pertama&lt;/li&gt;
+ &lt;li&gt;Langkah kedua&lt;/li&gt;
+ &lt;li&gt;Langkah ketiga&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        <h4>Demo Langsung:</h4>
+        <div class="demo-box two-col">
+          <div>
+            <p>Contoh Unordered List:</p>
+            <ul>
+              <li>Kopi</li>
+              <li>Teh</li>
+              <li>Susu</li>
+            </ul>
+          </div>
+          <div>
+            <p>Contoh Ordered List:</p>
+            <ol>
+              <li>Langkah pertama</li>
+              <li>Langkah kedua</li>
+              <li>Langkah ketiga</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <!-- Bagian CSS (selector, background, link states, box model ringkas) -->
+    <section id="css" class="section">
+      <h2>Definisi CSS</h2>
+
+      <article class="card">
+        <h3>Apa itu CSS?</h3>
+        <p><strong>CSS (Cascading Style Sheets)</strong> adalah bahasa yang digunakan untuk mendeskripsikan presentasi atau tampilan dari dokumen yang ditulis dalam bahasa markup seperti HTML.</p>
+        <ul>
+          <li>Jika HTML adalah kerangka (tulang) dari sebuah halaman, maka CSS adalah kulit, pakaian, dan penampilannya.</li>
+          <li>CSS berfungsi untuk mengatur warna, font, spasi, tata letak, dan bahkan animasi.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Cara menggunakan CSS</h3>
+        <h4>A. Inline CSS</h4>
+        <p>Gaya ditulis langsung di dalam atribut <code>style</code> pada elemen HTML. Metode ini kurang disarankan karena sulit dikelola.</p>
+        <pre><code>&lt;p style="color:red; font-size:20px;"&gt;Ini teks merah besar&lt;/p&gt;</code></pre>
+        <h4>B. Internal CSS</h4>
+        <p>Gaya ditulis di dalam tag <code>&lt;style&gt;</code> di bagian <code>&lt;head&gt;</code> file HTML. Berguna untuk satu halaman spesifik.</p>
+        <pre><code>&lt;head&gt;
+  &lt;style&gt;
+   h1 {
+     color: blue;
+     text-align: center;
+   }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+        <h4>C. External CSS (Paling Disarankan)</h4>
+        <p>Gaya ditulis dalam file <code>.css</code> terpisah dan dihubungkan ke HTML menggunakan tag <code>&lt;link&gt;</code>. Ini adalah praktik terbaik karena memisahkan struktur (HTML) dari presentasi (CSS), membuatnya lebih rapi dan mudah dikelola.</p>
+        <pre><code>&lt;head&gt;
+ &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</code></pre>
+      </article>
+
+      <article class="card">
+        <h3>CSS Selector (Cara memilih elemen yang akan diatur)</h3>
+        <p>Selector adalah pola yang digunakan untuk memilih elemen HTML yang ingin Anda beri gaya.</p>
+        <div class="two-col">
+          <div>
+            <h4>Selector Tag</h4>
+            <p>Memilih semua elemen dengan tag tertentu.</p>
+            <pre><code>p { color: red; }</code></pre>
+          </div>
+          <div>
+            <h4>Selector Class</h4>
+            <p>Memilih semua elemen dengan atribut <code>class</code> tertentu. Diawali dengan titik (<code>.</code>).</p>
+            <pre><code>.highlight { color: green; }</code></pre>
+          </div>
+          <div>
+            <h4>Selector ID</h4>
+            <p>Memilih satu elemen unik dengan atribut <code>id</code> tertentu. Diawali dengan pagar (<code>#</code>).</p>
+            <pre><code>#utama { background: yellow; }</code></pre>
+          </div>
+        </div>
+        <h4>Demo Langsung:</h4>
+        <div class="demo-box">
+          <p>Ini adalah paragraf biasa (dipilih oleh selector tag).</p>
+          <p class="highlight">Paragraf ini memiliki class "highlight".</p>
+          <div id="utama">Div ini memiliki ID "utama".</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Properti CSS yang Sering Dipakai</h3>
+        <p>Berikut adalah beberapa properti CSS yang paling umum digunakan untuk styling.</p>
+        <ul>
+          <li><strong>Teks:</strong> <code>color</code>, <code>font-size</code>, <code>font-family</code>, <code>font-weight</code>, <code>text-align</code>.</li>
+          <li><strong>Background:</strong> <code>background-color</code>, <code>background-image</code>, <code>background-size</code>.</li>
+          <li><strong>Box Model:</strong> <code>width</code>, <code>height</code>, <code>margin</code> (jarak luar), <code>padding</code> (jarak dalam), <code>border</code>.</li>
+          <li><strong>Link States:</strong> <code>:link</code> (default), <code>:visited</code> (sudah dikunjungi), <code>:hover</code> (saat kursor di atas), <code>:active</code> (saat diklik).</li>
+          <li><strong>List:</strong> <code>list-style-type</code> (misal: <code>square</code>, <code>upper-roman</code>, <code>none</code>).</li>
+        </ul>
+        <p class="hint">Contoh properti ini sudah diterapkan di seluruh halaman ini. Perhatikan warna link di menu, box model pada kotak demo di atas, dan gaya teks yang Anda baca saat ini.</p>
+    </section>
+
+    <!-- Layout: Flex (2 kolom sesuai tugas) & Grid -->
+    <section id="layout" class="section">
+      <h2>Elemen Layout</h2>
+      <article class="card">
+        <h3>Elemen Pembungkus & Semantik</h3>
+        <p>Secara historis, <code>&lt;div&gt;</code> digunakan untuk membungkus dan mengelompokkan hampir semua bagian halaman. Namun, HTML5 memperkenalkan elemen semantik yang lebih deskriptif.</p>
+        <ul>
+          <li><code>&lt;header&gt;</code>: Untuk bagian kepala halaman atau artikel.</li>
+          <li><code>&lt;nav&gt;</code>: Untuk navigasi utama.</li>
+          <li><code>&lt;main&gt;</code>: Untuk konten utama halaman.</li>
+          <li><code>&lt;section&gt;</code>: Untuk sebuah bagian dalam dokumen.</li>
+          <li><code>&lt;article&gt;</code>: Untuk konten mandiri seperti post blog.</li>
+          <li><code>&lt;aside&gt;</code>: Untuk konten sampingan (sidebar).</li>
+          <li><code>&lt;footer&gt;</code>: Untuk bagian kaki halaman.</li>
+        </ul>
+        <p class="hint">Halaman ini sendiri menggunakan elemen-elemen semantik tersebut untuk strukturnya.</p>
+      </article>
+
+      <article class="card">
+        <h3>Layout dengan CSS</h3>
+        <h4>Flexbox</h4>
+        <p>Sangat baik untuk mengatur item dalam satu dimensi (baris atau kolom). Contoh di bawah menggunakan <code>display: flex</code> untuk membuat dua kolom.</p>
+        <div class="demo-box">
+          <div class="flex-2">
+            <div class="box">Kolom 1</div>
+            <div class="box">Kolom 2</div>
+          </div>
+        </div>
+        <h4>Grid</h4>
+        <p>Sangat kuat untuk layout dua dimensi (baris dan kolom). Contoh di bawah menggunakan <code>display: grid</code> untuk membuat galeri kartu yang responsif.</p>
+        <div class="demo-box">
+          <div class="grid">
+            <figure class="tile">
+              <img src="https://picsum.photos/seed/grid-1/600/400.webp" alt="Gambar 1 (grid)" />
+              <figcaption>Kartu Grid 1</figcaption>
+            </figure>
+            <figure class="tile">
+              <img src="https://picsum.photos/seed/grid-2/600/400.webp" alt="Gambar 2 (grid)" />
+              <figcaption>Kartu Grid 2</figcaption>
+            </figure>
+            <figure class="tile">
+              <img src="https://picsum.photos/seed/grid-3/600/400.webp" alt="Gambar 3 (grid)" />
+              <figcaption>Kartu Grid 3</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tabel biodata (sticky header saat digulir halaman) -->
+    <section id="tabel" class="section">
+      <h2>Table (Tabel)</h2>
+      <article class="card">
+        <p>Tabel digunakan untuk menampilkan data dalam format baris dan kolom.</p>
+        <pre><code>&lt;table&gt;
+  &lt;thead&gt; &lt;!-- Kepala Tabel --&gt;
+    &lt;tr&gt; &lt;!-- Baris Tabel --&gt;
+      &lt;th&gt;Nama&lt;/th&gt; &lt;!-- Header Kolom --&gt;
+      &lt;th&gt;NIM&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt; &lt;!-- Badan Tabel --&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Budi&lt;/td&gt; &lt;!-- Data Sel --&gt;
+      &lt;td&gt;12345&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+      </article>
+      <h4>Demo Tabel Biodata</h4>
+      <article class="card">
+        <table class="biodata" aria-label="Tabel biodata">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>NIM</th>
+              <th>Prodi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zaki Musthofa</td>
+              <td>1462200068</td>
+              <td>Teknik Informatika</td>
+            </tr>
+            <tr>
+              <td>Siti</td>
+              <td>67890123</td>
+              <td>Sistem Informasi</td>
+            </tr>
+            <tr>
+              <td>Budi</td>
+              <td>98765432</td>
+              <td>Teknik Komputer</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- Form (text, password, radio, checkbox, textarea, submit) -->
+    <section id="form" class="section">
+      <h2>Form (Formulir)</h2>
+      <article class="card">
+        <p>Formulir digunakan untuk mengumpulkan input dari pengguna. Elemen <code>&lt;label&gt;</code> sangat penting untuk aksesibilitas.</p>
+        <pre><code>&lt;form action="proses.php" method="post"&gt;
+ &lt;label&gt;Nama:&lt;/label&gt;
+ &lt;input type="text" name="nama"&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label&gt;Password:&lt;/label&gt;
+ &lt;input type="password" name="password"&gt;&lt;br&gt;&lt;br&gt;
+ &lt;label&gt;Jenis Kelamin:&lt;/label&gt;
+ &lt;input type="radio" name="jk" value="L"&gt; Laki-laki
+ &lt;input type="radio" name="jk" value="P"&gt; Perempuan&lt;br&gt;&lt;br&gt;
+ &lt;label&gt;Hobi:&lt;/label&gt;
+ &lt;input type="checkbox" name="hobi" value="Membaca"&gt; Membaca
+ &lt;input type="checkbox" name="hobi" value="Olahraga"&gt; Olahraga&lt;br&gt;&lt;br&gt;
+ &lt;label&gt;Komentar:&lt;/label&gt;&lt;br&gt;
+ &lt;textarea name="komentar" rows="4" cols="30"&gt;&lt;/textarea&gt;&lt;br&gt;&lt;br&gt;
+ &lt;input type="submit" value="Kirim"&gt;
+&lt;/form&gt;</code></pre>
+      </article>
+      <h4>Demo Formulir</h4>
+      <article class="card">
+        <form class="form" action="#" method="post">
+          <label for="nama-input">Nama:</label>
+          <input id="nama-input" type="text" name="nama" placeholder="Nama lengkap" required />
+
+          <label for="password-input">Password:</label>
+          <input id="password-input" type="password" name="password" placeholder="Minimal 6 karakter" required />
+
+          <fieldset>
+            <legend>Jenis Kelamin</legend>
+            <label><input type="radio" name="jk" value="L" /> Laki-laki</label>
+            <label><input type="radio" name="jk" value="P" /> Perempuan</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Hobi</legend>
+            <label><input type="checkbox" name="hobi" value="Membaca" /> Membaca</label>
+            <label><input type="checkbox" name="hobi" value="Olahraga" /> Olahraga</label>
+          </fieldset>
+
+          <label for="komentar-input">Komentar:</label>
+          <textarea id="komentar-input" name="komentar" rows="4" placeholder="Tulis komentar..."></textarea>
+
+          <button class="btn" type="submit">Kirim</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- Multimedia: Audio & Video -->
+    <section id="media" class="section">
+      <h2>Multimedia</h2>
+      <article class="card">
+        <p>HTML dapat menyematkan konten audio dan video secara native menggunakan tag <code>&lt;audio&gt;</code> dan <code>&lt;video&gt;</code> dengan atribut <code>controls</code> untuk menampilkan kontrol pemutar.</p>
+        <h4>Demo Audio & Video</h4>
+        <div class="demo-box two-col">
+          <div>
+            <p>Audio:</p>
+            <audio controls style="width:100%">
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3" type="audio/mpeg" />
+              Browser Anda tidak mendukung audio.
+            </audio>
+          </div>
+          <div>
+            <p>Video:</p>
+            <video width="100%" height="auto" controls>
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung video.
+            </video>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2025 — Contoh implementasi materi HTML & CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>
